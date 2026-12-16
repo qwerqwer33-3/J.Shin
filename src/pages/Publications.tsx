@@ -144,12 +144,15 @@ const Publications = () => {
   {
     title: "Accelerated Lithium-Ion Battery Degradation Prediction Method Through Control of Side Reaction Rate, Prediction System Utilizing Said Method, and Computer-Readable Recording Medium",
     authors: ["Jeu Shin", "Yoon Koo Lee"],
-    venue: "Korean Patent Application No. 10-2025-0076896",
-    year: "2025",
+    venue: "Korean Patent",
+    year: "2026",
     type: "patent",
-    status: "filed",
-    keywords: ["Patent application", "Degradation prediction", "Side reaction control", "Accelerated testing", "Battery lifetime"],
-    link: "#"
+    status: "registered",
+    registrationNumber: "1030429140000",
+    applicationNumber: "1020250076896",
+    registrationDate: "2026-10-30",
+    keywords: ["Degradation prediction", "Side reaction kinetics", "Accelerated simulation", "Physics-based modeling", "Lithium-ion batteries"],
+    link: "https://doi.org/10.8080/1020250076896"
   }];
   const categories = [{
     id: 'journal',
@@ -191,6 +194,8 @@ const Publications = () => {
         return <Badge className="bg-blue-100 text-blue-800 border-blue-200">Upcoming</Badge>;
       case 'filed':
         return <Badge className="bg-purple-100 text-purple-800 border-purple-200">Filed</Badge>;
+      case 'registered':
+        return <Badge className="bg-purple-100 text-purple-800 border-purple-200">Registered</Badge>;
       case 'presented':
         return <Badge className="bg-green-100 text-green-800 border-green-200">Presented</Badge>;
       default:
@@ -206,7 +211,7 @@ const Publications = () => {
               <span className="gradient-text">Publications</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Journal articles, conference presentations, and patent applications
+              Journal articles, conference presentations, and patents
             </p>
           </div>
 
@@ -257,6 +262,22 @@ const Publications = () => {
                       <div className="flex items-center gap-2 mb-2">
                         <p className="text-sm font-medium text-primary">{pub.venue}</p>
                       </div>
+                      {pub.type === 'patent' && (
+                        <dl className="mt-3 space-y-1 text-sm">
+                          <div className="flex flex-wrap gap-x-3">
+                            <dt className="w-28 shrink-0 text-muted-foreground">Registration No.</dt>
+                            <dd className="whitespace-nowrap font-mono tabular-nums text-foreground">{pub.registrationNumber}</dd>
+                          </div>
+                          <div className="flex flex-wrap gap-x-3">
+                            <dt className="w-28 shrink-0 text-muted-foreground">Application No.</dt>
+                            <dd className="whitespace-nowrap font-mono tabular-nums text-foreground">{pub.applicationNumber}</dd>
+                          </div>
+                          <div className="flex flex-wrap gap-x-3">
+                            <dt className="w-28 shrink-0 text-muted-foreground">Registered</dt>
+                            <dd className="text-foreground">{pub.registrationDate}</dd>
+                          </div>
+                        </dl>
+                      )}
                     </div>
                     <div className="ml-auto flex flex-col items-end gap-2">
                       <span className="inline-flex">{getStatusBadge(pub.status)}</span>
@@ -309,7 +330,7 @@ const Publications = () => {
             <Card className="card-elegant text-center">
               <CardContent className="p-6">
                 <div className="text-3xl font-bold text-primary mb-2">{publicationCounts.patent}</div>
-                <p className="text-muted-foreground">Patent Applications</p>
+                <p className="text-muted-foreground">Patents</p>
               </CardContent>
             </Card>
           </div>

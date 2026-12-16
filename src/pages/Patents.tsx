@@ -1,7 +1,8 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Users, FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Calendar, Users, FileText, ExternalLink } from 'lucide-react';
 
 const Patents = () => {
   const patents = [
@@ -9,12 +10,16 @@ const Patents = () => {
       title: "Accelerated Lithium-Ion Battery Degradation Prediction Method Through Control of Side Reaction Rate, Prediction System Utilizing Said Method, and Computer-Readable Recording Medium",
       titleKorean: "부반응의 반응속도 조절을 통해 가속화된 리튬이온 배터리의 열화 예측 방법 및 이를 이용한 예측 시스템 및 컴퓨터 판독 가능 기록매체",
       inventors: ["J. Shin", "Y.K. Lee"],
-      applicationNumber: "10-2025-0076896",
+      applicationNumber: "1020250076896",
       applicationDate: "2025-06-12",
-      status: "Filed",
-      type: "Domestic Patent Application",
-      abstract: "This patent describes a novel method for predicting lithium-ion battery degradation through controlled side reaction rates, enabling accelerated testing and more accurate lifetime predictions.",
-      technicalField: "Battery Technology, Degradation Modeling, Electrochemical Systems"
+      registrationNumber: "1030429140000",
+      registrationDate: "2026-10-30",
+      grantPublicationDate: "2026-11-04",
+      status: "Registered",
+      type: "Korean Patent",
+      abstract: "This patent describes a physics-based method for accelerating lithium-ion battery degradation simulations by applying an acceleration factor to side reaction rates.",
+      technicalField: "Battery Technology, Degradation Modeling, Electrochemical Systems",
+      link: "https://doi.org/10.8080/1020250076896"
     }
   ];
 
@@ -24,8 +29,8 @@ const Patents = () => {
         return <Badge className="bg-blue-100 text-blue-800 border-blue-200">Filed</Badge>;
       case 'Published':
         return <Badge className="bg-green-100 text-green-800 border-green-200">Published</Badge>;
-      case 'Granted':
-        return <Badge className="bg-purple-100 text-purple-800 border-purple-200">Granted</Badge>;
+      case 'Registered':
+        return <Badge className="bg-purple-100 text-purple-800 border-purple-200">Registered</Badge>;
       default:
         return <Badge variant="secondary">Pending</Badge>;
     }
@@ -69,6 +74,17 @@ const Patents = () => {
                           <Calendar className="h-4 w-4" />
                           <span><strong>Filed:</strong> {patent.applicationDate}</span>
                         </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4" />
+                          <span><strong>Registered:</strong> {patent.registrationDate}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4" />
+                          <span><strong>Registration publication date:</strong> {patent.grantPublicationDate}</span>
+                        </div>
+                        <div className="md:col-span-2">
+                          <span><strong>Registration No:</strong> {patent.registrationNumber}</span>
+                        </div>
                         <div className="md:col-span-2">
                           <span><strong>Application No:</strong> {patent.applicationNumber}</span>
                         </div>
@@ -86,6 +102,12 @@ const Patents = () => {
                       <h4 className="font-semibold mb-2">Technical Field</h4>
                       <p className="text-muted-foreground">{patent.technicalField}</p>
                     </div>
+                    <Button asChild variant="outline">
+                      <a href={patent.link} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View Patent
+                      </a>
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -96,14 +118,14 @@ const Patents = () => {
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             <Card className="card-elegant text-center">
               <CardContent className="p-6">
-                <div className="text-3xl font-bold text-primary mb-2">1</div>
+                <div className="text-3xl font-bold text-primary mb-2">{patents.length}</div>
                 <p className="text-muted-foreground">Total Patents</p>
               </CardContent>
             </Card>
             <Card className="card-elegant text-center">
               <CardContent className="p-6">
-                <div className="text-3xl font-bold text-primary mb-2">1</div>
-                <p className="text-muted-foreground">Filed Applications</p>
+                <div className="text-3xl font-bold text-primary mb-2">{patents.filter(patent => patent.status === 'Registered').length}</div>
+                <p className="text-muted-foreground">Registered Patents</p>
               </CardContent>
             </Card>
             <Card className="card-elegant text-center">
@@ -119,7 +141,7 @@ const Patents = () => {
             <h2 className="text-3xl font-bold text-center mb-6">Innovation Focus</h2>
             <p className="text-lg text-muted-foreground text-center max-w-4xl mx-auto leading-relaxed">
               My patent work focuses on developing innovative solutions for battery technology challenges, 
-              particularly in the areas of degradation prediction and accelerated testing methodologies. 
+              particularly in the areas of degradation prediction and accelerated simulation methodologies.
               These innovations aim to improve the reliability and efficiency of battery systems through 
               advanced modeling and simulation techniques.
             </p>
