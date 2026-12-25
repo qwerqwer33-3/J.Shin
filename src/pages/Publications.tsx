@@ -21,6 +21,15 @@ const Publications = () => {
   const publications = [
   // Journal Papers
   {
+    title: "Thermal expansion-matched glaze frit enables structurally robust and highly conductive NASICON electrolytes for solid-state sodium batteries",
+    authors: ["Gunhee Park†", "Byeong-Jun Ahn†", "Jeu Shin", "Ki Sang Baek", "Il-Seop Jang", "Eun-Hye Kim", "Junho Bang", "Yong Seok Choi", "Sung Beom Cho*", "Yun Chan Kang*", "Jinyoung Chun*"],
+    venue: "Chemical Engineering Journal, Article 185531 (IF: 12.5, JCR: 6.8%)",
+    year: "2027",
+    type: "journal",
+    status: "published",
+    keywords: ["NASICON", "Solid-state sodium batteries", "Glaze frit", "Thermal expansion", "Ionic conductivity"],
+    link: "https://doi.org/10.1016/j.cej.2026.185531"
+  }, {
     title: "Multi-scale mechanical-electrochemical coupled modeling of stress generation and its impact on different battery cell geometries",
     authors: ["Jeu Shin†", "Yoon Koo Lee*"],
     venue: "Journal of Power Sources (IF: 8.1)",
